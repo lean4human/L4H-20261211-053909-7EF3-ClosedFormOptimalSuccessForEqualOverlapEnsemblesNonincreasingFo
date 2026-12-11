@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053909-7EF3-ClosedFormOptimalSuccessForEqualOverlapEnsemblesNonincreasingFo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge1$ and let $\\phi_1,\\dots,\\phi_n\\in\\mathbb C^d$ ($d$ arbitrary finite) be unit vectors with $\\langle\\phi_i|\\phi_j\\rangle=c$ for all $i\\ne j$, i.e. Gram matrix $G=(1-c)I+cJ$ ($J$ the all-ones matrix). With equal priors $1/n$, the optimal success probability $\\max_M\\frac1n\\sum_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ over POVMs equals $F_n(c)=\\frac{\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2}{n^2}$, including the singular cases $c=1$ and $c=-1/(n-1)$. Moreover, for every $n\\ge1$, $F_n$ is nonincreasing on $[0,1]$.",
+          "title": "Closed-form optimal success for equal-overlap ensembles, nonincreasing for overlaps between zero and one",
+          "value": "Layer-symmetric probes produce equal-overlap ensembles, so this formula gives their exact error. Monotonicity shows that smaller overlap is better, which is what drives Conjecture 1.\n\nBy the Gram lemma it suffices to treat the vectors obtained by applying the square root of the Gram matrix to the standard basis vectors of the complex space whose dimension is the number of states. The square-root measurement achieves the closed-form optimal success value, and optimality follows from a Cauchy–Schwarz bound in the PSD form of the square root of the Gram matrix. Monotonicity of this success function for overlaps between zero and one is then a direct calculus check."
+        },
+        "zh": {
+          "statement": "设 $n\\ge1$，$\\phi_1,\\dots,\\phi_n\\in\\mathbb C^d$（$d$ 为任意有限维）为单位向量，且对所有 $i\\ne j$ 有 $\\langle\\phi_i|\\phi_j\\rangle=c$，即 Gram 矩阵 $G=(1-c)I+cJ$（$J$ 为全 1 矩阵）。在等先验 $1/n$ 下，POVM 上的最优成功概率 $\\max_M\\frac1n\\sum_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ 等于 $F_n(c)=\\frac{\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2}{n^2}$，包括奇异情形 $c=1$ 与 $c=-1/(n-1)$。此外，对每个 $n\\ge1$，$F_n$ 在 $[0,1]$ 上不增。",
+          "title": "等重叠系综的闭式最优成功概率，在重叠介于零与一之间时不增",
+          "value": "层对称探针产生等重叠系综，该公式给出其精确错误率；单调性说明重叠越小越好，这正是猜想 1 的关键。\n\n由 Gram 引理，只需处理把 Gram 矩阵的平方根作用于复空间（维数等于态的个数）的标准基向量所得的向量。平方根测量达到该闭式最优成功概率，其最优性由 Gram 矩阵平方根的半正定形式下的 Cauchy–Schwarz 界得到。该成功概率函数在重叠介于零与一之间时的单调性是直接的微积分验证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 146–151",
+        "path": "README.md",
+        "prior_credit": "The proof is written in the note by Haobo Ma and Wenlin Zhang. The square-root-measurement calculation is from Eldar and Forney (2001), and the equal-overlap formula appears in Zhan–Gupta–Hillery (Lemma 2) and in Skotiniotis et al.",
+        "revision": "a5e17303f96feaa0dba3042ee83401adaefe05ab",
+        "sha256": "ace74a1820374daa138d8581ed8c8a43adeaa0ad176222ed6298366d25eb168c"
+      },
+      "state": "preparing",
+      "target_digest": "c980ca1dc850f7bf5b63948f738aaf0d00dcd6556af55c8dddc33fa87e89d07b"
+    }
+  }
 }
