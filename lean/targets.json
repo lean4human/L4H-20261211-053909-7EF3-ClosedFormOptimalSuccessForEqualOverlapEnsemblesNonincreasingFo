@@ -24,6 +24,30 @@
           "value": "层对称探针产生等重叠系综，该公式给出其精确错误率；单调性说明重叠越小越好，这正是猜想 1 的关键。\n\n由 Gram 引理，只需处理把 Gram 矩阵的平方根作用于复空间（维数等于态的个数）的标准基向量所得的向量。平方根测量达到该闭式最优成功概率，其最优性由 Gram 矩阵平方根的半正定形式下的 Cauchy–Schwarz 界得到。该成功概率函数在重叠介于零与一之间时的单调性是直接的微积分验证。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular cases $c=1$ and $c=-1/(n-1)$ included; both endpoints $c=0,1$ of the monotonicity interval included.",
+        "correspondence": {
+          "conclusion": "Optimal success equals $F_n(c)$, including singular $G$; $F_n$ is nonincreasing on $[0,1]$.",
+          "correspondence": "`Fn` is copied exactly from eq. (f). The hypothesis `star (φ i) ⬝ᵥ φ j = if i = j then 1 else c` is precisely 'normalized states with Gram matrix (1-c)I+cJ'. G ⪰ 0 is automatic for a Gram matrix, so the hypothesis is satisfiable exactly for admissible c, and `Real.sqrt` truncation never fires there. The conclusion `optSucc (1/n) φ = Fn n c` covers singular G as the proof claims, and `AntitoneOn (Fn n) (Set.Icc 0 1)` is 'nonincreasing on 0 ≤ c ≤ 1' with both endpoints included. Allowing every n ≥ 1 is a harmless generalization: the lemma states no restriction on n, and n = 1 holds trivially.",
+          "definitions": "$F_n(c)=\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2/n^2$. Optimal success = maximum over POVMs of $\\frac1n\\sum_i\\bra{\\phi_i}M_i\\ket{\\phi_i}$.",
+          "hypotheses": "Gram matrix $(1-c)I+cJ$ (positive semidefiniteness is automatic for a Gram matrix, i.e. $-1/(n-1)\\le c\\le1$); equal priors $1/n$; there are $n\\ge1$ states.",
+          "reviewer": "site-review-bxaEfPcTvbF7BB-K8PQTk0V7Fks7O-EVsGXK4ufNf4Y",
+          "scope": "Original curated target direct-a1a3ff3a76f252c5009012f1 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $n\\ge1$ and let $\\phi_1,\\dots,\\phi_n\\in\\mathbb C^d$ ($d$ arbitrary finite) be unit vectors with $\\langle\\phi_i|\\phi_j\\rangle=c$ for all $i\\ne j$, i.e. Gram matrix $G=(1-c)I+cJ$ ($J$ the all-ones matrix). With equal priors $1/n$, the optimal success probability $\\max_M\\frac1n\\sum_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ over POVMs equals $F_n(c)=\\frac{\\bigl(\\sqrt{1+(n-1)c}+(n-1)\\sqrt{1-c}\\bigr)^2}{n^2}$, including the singular cases $c=1$ and $c=-1/(n-1)$. Moreover, for every $n\\ge1$, $F_n$ is nonincreasing on $[0,1]$."
+        },
+        "dependencies": "Square-root measurement (Eldar–Forney 2001), Cauchy–Schwarz in the PSD form of $\\sqrt G$; ZGH Lemma 2 for the equal-overlap formula.",
+        "domains": "$n\\in\\mathbb N$, $n\\ge1$; $c\\in\\mathbb R$; states $\\phi_i\\in\\mathbb C^d$ for an arbitrary finite $d$.",
+        "evidence": {
+          "audit_sha256": "a480ff4d0b6269651796b7c4d2d199620ffd473a7945774471961f49a29efc9f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e8d589767dd69f0d1da2c9eba1f3544c753af80849ab61268ff18924c264631"
+        },
+        "nonvacuity": "Source: $n=3$, $c=1/3$ (from $D_1$ at $\\theta=\\pi/4$) gives success $(13+4\\sqrt{10})/27$; orthonormal states give $c=0$.",
+        "preparer": "site-publication-a5e17303f96feaa0dba3042ee83401adaefe05ab",
+        "reviewer": "site-review-bxaEfPcTvbF7BB-K8PQTk0V7Fks7O-EVsGXK4ufNf4Y",
+        "source_sha256": "ace74a1820374daa138d8581ed8c8a43adeaa0ad176222ed6298366d25eb168c",
+        "target_digest": "c980ca1dc850f7bf5b63948f738aaf0d00dcd6556af55c8dddc33fa87e89d07b"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "a5e17303f96feaa0dba3042ee83401adaefe05ab",
         "sha256": "ace74a1820374daa138d8581ed8c8a43adeaa0ad176222ed6298366d25eb168c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c980ca1dc850f7bf5b63948f738aaf0d00dcd6556af55c8dddc33fa87e89d07b"
     }
   }
